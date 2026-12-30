@@ -1,0 +1,97 @@
+name: Release to Modrinth & Update JSON
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repository checkout
+        uses: actions/checkout@v4
+
+      - name: Release-Infos read & update.json (only for NeoForge/Forge) update
+        id: meta
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+          BODY: ${{ github.event.release.body }}
+        run: |
+          python3 - << 'EOF'
+          import json, os, re
+
+          tag = os.environ["TAG"]
+          body = os.environ["BODY"] or "New Update"
+          
+          # Erwartet Tag-Format wie: Neoforge-26.4.x-1.8.2 oder Fabric-26.4.x-1.8.2
+          match = re.match(r"^([^-]+)-([^-]+)-(.+)$", tag)
+          if not match:
+              raise ValueError(f"Tag '{tag}' muss dem Format Loader-MCVersion-ModVersion entsprechen!")
+          
+          loader_raw, mc_raw, mod_ver = match.groups()
+          loader = loader_raw.lower()
+
+          # Zuordnung für .x-Platzhalter
+          version_groups = {
+              "26.4.x": ["26.4", "26.4.1"]
+          }
+
+          mc_versions = version_groups.get(mc_raw, [mc_raw])
+          
+          # Ausgaben für den Modrinth-Upload speichern
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"loader={loader}\n")
+              f.write(f"mod_ver={mod_ver}\n")
+              f.write("mc_versions<<EOF\n")
+              f.write("\n".join(mc_versions) + "\n")
+              f.write("EOF\n")
+
+          # Nur bei NeoForge oder Forge die update.json aktualisieren (Fabric ignorieren)
+          if loader in ["neoforge", "forge"]:
+              try:
+                  with open("update.json", "r", encoding="utf-8") as f:
+                      data = json.load(f)
+              except FileNotFoundError:
+                  data = {"homepage": "https://modrinth.com", "promos": {}}
+
+              for ver in mc_versions:
+                  data.setdefault(ver, {})[mod_ver] = body
+                  data.setdefault("promos", {})[f"{ver}-latest"] = mod_ver
+                  data["promos"][f"{ver}-recommended"] = mod_ver
+
+              with open("update.json", "w", encoding="utf-8") as f:
+                  json.dump(data, f, indent=2, ensure_ascii=False)
+          else:
+              print(f"Loader '{loader}' erkannt – update.json wird nicht verändert.")
+          EOF
+
+      - name: Aktualisierte update.json speichern
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add update.json
+          git commit -m "Update update.json für ${{ github.event.release.tag_name }}" || exit 0
+          git push
+
+      - name: Release for Modrinth download
+        run: |
+          mkdir -p dist
+          gh release download "${{ github.event.release.tag_name }}" --pattern "*.jar" --dir dist
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Modrinth upload
+        uses: Kir-Antipov/mc-publish@v3.3
+        with:
+          modrinth-id: world-of-silence
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          files: dist/*.jar
+          name: ${{ github.event.release.tag_name }}
+          version: ${{ github.event.release.tag_name }}
+          version-type: release
+          loaders: ${{ steps.meta.outputs.loader }}
+          game-versions: ${{ steps.meta.outputs.mc_versions }}
+          changelog: ${{ github.event.release.body }}

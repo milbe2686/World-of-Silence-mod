@@ -1,0 +1,40 @@
+{
+  "homepage": "https://modrinth.com/mod/world-of-silence",
+  "1.21.1": {
+    "1.8.0": "Release for Minecraft 1.21.1"
+  },
+  "1.21.11": {
+    "1.8.0": "Release for Minecraft 1.21.11"
+  },
+  "26.1.2": {
+    "1.8.0": "Release for Minecraft 26.1.2"
+  },
+  "26.2": {
+    "1.8.0": "Release for Minecraft 26.2"
+  },
+  "26.3": {
+    "1.8.0": "Release for Minecraft 26.3"
+  },
+  "26.4": {
+    "1.8.1": "Update for Minecraft 26.4"
+  },
+  "26.4.1": {
+    "1.8.1": "Update for Minecraft 26.4.1"
+  },
+  "promos": {
+    "1.21.1-latest": "1.8.0",
+    "1.21.1-recommended": "1.8.0",
+    "1.21.11-latest": "1.8.0",
+    "1.21.11-recommended": "1.8.0",
+    "26.1.2-latest": "1.8.0",
+    "26.1.2-recommended": "1.8.0",
+    "26.2-latest": "1.8.0",
+    "26.2-recommended": "1.8.0",
+    "26.3-latest": "1.8.0",
+    "26.3-recommended": "1.8.0",
+    "26.4-latest": "1.8.1",
+    "26.4-recommended": "1.8.1",
+    "26.4.1-latest": "1.8.1",
+    "26.4.1-recommended": "1.8.1"
+  }
+}

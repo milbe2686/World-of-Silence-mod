@@ -25,9 +25,15 @@ jobs:
         run: |
           python3 - << 'EOF'
           import json, os, re
-
+          
           tag = os.environ["TAG"]
-          body = (os.environ["BODY"] or "New Update").replace("\r\n", "\n").replace("\r", "\n")
+          raw_body = (os.environ["BODY"] or "New Update").replace("\r\n", "\n").replace("\r", "\n")
+
+          # Markdown-Syntax (**, *, #, `) nur für die update.json entfernen
+          clean_body = re.sub(r"\*\*(.*?)\*\*", r"\1", raw_body)
+          clean_body = re.sub(r"\*(.*?)\*", r"\1", clean_body)
+          clean_body = re.sub(r"^#+\s*", "", clean_body, flags=re.MULTILINE)
+          clean_body = clean_body.replace("`", "")
 
           
           # Erwartet Tag-Format wie: Neoforge-26.4.x-1.8.2 oder Fabric-26.4.x-1.8.2
@@ -65,7 +71,7 @@ jobs:
                   data = {"homepage": "https://modrinth.com", "promos": {}}
 
               for ver in mc_versions:
-                  data.setdefault(ver, {})[mod_ver] = body
+                  data.setdefault(ver, {})[mod_ver] = clean_body
                   data.setdefault("promos", {})[f"{ver}-latest"] = mod_ver
                   data["promos"][f"{ver}-recommended"] = mod_ver
 

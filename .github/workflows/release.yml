@@ -44,6 +44,8 @@ jobs:
           }
 
           mc_versions = version_groups.get(mc_raw, [mc_raw])
+          # Bei Fabric automatisch die Fabric API als required Dependency setzen
+          dependencies = "fabric-api@required" if loader == "fabric" else ""
           
           # Ausgaben für den Modrinth-Upload speichern
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
@@ -101,4 +103,5 @@ jobs:
           version-type: release
           loaders: ${{ steps.meta.outputs.loader }}
           game-versions: ${{ steps.meta.outputs.mc_versions }}
+          dependencies: ${{ steps.meta.outputs.dependencies }}
           changelog: ${{ github.event.release.body }}

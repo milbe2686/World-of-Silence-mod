@@ -13,7 +13,8 @@
     "1.8.0": "Release for Minecraft 26.2"
   },
   "26.3": {
-    "1.8.0": "Release for Minecraft 26.3"
+    "1.8.0": "Release for Minecraft 26.3",
+    "1.9.0": "**Added:**\n- Added recipe for sculk pedestal\n- Added new ore variants\n\n**Changed:**\n-  Updated the silence castle small, the silence castle big and the sculk temple\n\n**Fixed**\n\n- Fixed issues with portals\n- Fixed issues with Sculk Ore\n- Fixed incorrect textures for Silence Ore and Resonant Quartz Ore"
   },
   "26.4": {
     "1.8.1": "Update for Minecraft 26.4"
@@ -31,7 +32,7 @@
     "26.2-latest": "1.8.0",
     "26.2-recommended": "1.8.0",
     "26.3-latest": "1.9.0",
-    "26.3-recommended": "1.8.0",
+    "26.3-recommended": "1.9.0",
     "26.4-latest": "1.8.1",
     "26.4-recommended": "1.8.1",
     "26.4.1-latest": "1.8.1",

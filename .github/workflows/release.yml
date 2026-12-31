@@ -75,7 +75,7 @@ jobs:
       - name: Aktualisierte update.json speichern
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@https://github.com"
+          git config user.email "github-actions[bot]@github.com"
           git add update.json
           git commit -m "Update update.json für ${{ github.event.release.tag_name }}" || exit 0
           git push

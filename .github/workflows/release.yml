@@ -51,6 +51,7 @@ jobs:
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               f.write(f"loader={loader}\n")
               f.write(f"mod_ver={mod_ver}\n")
+              f.write(f"dependencies={dependencies}\n")
               f.write("mc_versions<<EOF\n")
               f.write("\n".join(mc_versions) + "\n")
               f.write("EOF\n")

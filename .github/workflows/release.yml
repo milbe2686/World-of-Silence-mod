@@ -13,6 +13,9 @@ jobs:
     steps:
       - name: Repository checkout
         uses: actions/checkout@v4
+        with:
+          ref: main
+
 
       - name: Release-Infos read & update.json (only for NeoForge/Forge) update
         id: meta

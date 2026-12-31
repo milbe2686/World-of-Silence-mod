@@ -87,11 +87,14 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Modrinth upload
+      
+      - name: Modrinth & CurseForge upload
         uses: Kir-Antipov/mc-publish@v3.3
         with:
           modrinth-id: world-of-silence
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          curseforge-id: 1663504
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
           files: dist/*.jar
           name: ${{ github.event.release.tag_name }}
           version: ${{ github.event.release.tag_name }}

@@ -27,7 +27,8 @@ jobs:
           import json, os, re
 
           tag = os.environ["TAG"]
-          body = os.environ["BODY"] or "New Update"
+          body = (os.environ["BODY"] or "New Update").replace("\r\n", "\n").replace("\r", "\n")
+
           
           # Erwartet Tag-Format wie: Neoforge-26.4.x-1.8.2 oder Fabric-26.4.x-1.8.2
           match = re.match(r"^([^-]+)-([^-]+)-(.+)$", tag)
